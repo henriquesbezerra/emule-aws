@@ -22,6 +22,16 @@ O frontend usa `PUBLIC_AWS_ENDPOINT=http://emule-aws:4566` na rede Docker para o
 
 O SQLite da API persiste no volume `emule_aws_data` (`/data/emule-aws.db` no container da API).
 
+### Imagens do Docker Hub (sem clonar o repo)
+
+Na raiz do repositório existe [`docker-compose.hub.yml`](../../docker-compose.hub.yml) (ou copie só esse ficheiro para outro computador). Um comando:
+
+```bash
+DOCKERHUB_USER=seu_namespace docker compose -f docker-compose.hub.yml up -d
+```
+
+`seu_namespace` é o utilizador ou organização do Hub onde estão `emule-aws` e `emule-aws-web`.
+
 ## Apenas a API (imagem única)
 
 ```bash

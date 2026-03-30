@@ -60,6 +60,14 @@ O compose define `PUBLIC_AWS_ENDPOINT=http://emule-aws:4566` no serviço web par
 
 Detalhes: [`backend/docs/container-run.md`](backend/docs/container-run.md).
 
+**Só com imagens do Docker Hub (outro PC, um comando):** copie [`docker-compose.hub.yml`](docker-compose.hub.yml) e execute:
+
+```bash
+DOCKERHUB_USER=seu_usuario docker compose -f docker-compose.hub.yml up -d
+```
+
+Substitua `seu_usuario` pelo mesmo namespace do Hub onde você publicou `emule-aws` e `emule-aws-web`. API: `http://localhost:4566`, painel: `http://localhost:4321`.
+
 ### Imagem do frontend (SSR)
 
 O [`frontend/Dockerfile`](frontend/Dockerfile) usa **multi-stage**: `npm run build` gera `dist/` e a imagem final contém só **`dist/`** + **`npm ci --omit=dev`** (sem `devDependencies`), sobre `node:22-alpine`, usuário não-root e healthcheck HTTP. Isso mantém o SSR e reduz o que entra na camada final em relação ao estágio de build completo.
