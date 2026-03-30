@@ -1,0 +1,46 @@
+---
+description: Project Development Guidelines
+globs: ["**/*"]
+alwaysApply: true
+---
+
+# emule-aws Development Guidelines
+
+Auto-generated from all feature plans. Last updated: 2026-03-30
+
+## Active Technologies
+
+- Go (backend) + Node.js (tooling do frontend Astro) (001-secretsmanager-emulator)
+
+## Project Structure
+
+```text
+backend/
+frontend/
+tests/
+```
+
+## Commands
+
+- Backend local: `cd backend && go run ./cmd/server`
+- Frontend local: `cd frontend && npm run dev`
+- Frontend build: `cd frontend && npm run build`
+- Containers (local): `docker compose up --build`
+- Docker build (imagem): `docker build -f backend/Dockerfile -t <registry>/<namespace>/emule-aws:<tag> .`
+- Docker run (imagem): `docker run --rm -p 4566:4566 <registry>/<namespace>/emule-aws:<tag>`
+
+## Code Style
+
+Go (backend) + Node.js (tooling do frontend Astro): Follow standard conventions
+
+## Recent Changes
+
+- 001-secretsmanager-emulator: Added Go (backend) + Node.js (tooling do frontend Astro)
+
+<!-- MANUAL ADDITIONS START -->
+- Docker distribution baseline:
+  - Definir repositório canônico da imagem (Docker Hub) antes do primeiro release público.
+  - Publicar ao menos tags `vX.Y.Z` e `latest` para releases estáveis.
+  - Preferir publicação multi-arch (`linux/amd64`, `linux/arm64`) quando publicar.
+  - Garantir que docs de execução por container estejam atualizadas (`backend/docs/container-run.md` e referências em `.specify`).
+<!-- MANUAL ADDITIONS END -->

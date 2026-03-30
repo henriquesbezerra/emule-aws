@@ -1,0 +1,46 @@
+# Imagens publicadas no Docker Hub (sem build local).
+# Uso (um comando):
+#   DOCKERHUB_USER=seu_usuario docker compose -f docker-compose.hub.yml up -d
+#
+# Ou exporte uma vez: export DOCKERHUB_USER=seu_usuario
+
+services:
+  emule-aws:
+    image: ${DOCKERHUB_USER:?Defina DOCKERHUB_USER (usuario ou org no Docker Hub)}/emule-aws:latest
+    pull_policy: always
+    ports:
+      - "4566:4566"
+    environment:
+      EMULE_AWS_ADDR: ":4566"
+      EMULE_AWS_DB_PATH: "/data/emule-aws.db"
+      EMULE_AWS_ADMIN_TOKEN: "local-dev-token"
+      EMULE_AWS_CORS_ORIGIN: "http://localhost:4321"
+      EMULE_AWS_REGION: "us-east-1"
+      EMULE_AWS_ACCOUNT_ID: "000000000000"
+      EMULE_AWS_SECRET_MAX_SIZE_KB: "64"
+    volumes:
+      - emule_aws_data:/data
+    networks:
+      - emule
+
+  emule-aws-web:
+    image: ${DOCKERHUB_USER}/emule-aws-web:latest
+    pull_policy: always
+    ports:
+      - "4321:4321"
+    environment:
+      NODE_ENV: production
+      HOST: "0.0.0.0"
+      PORT: "4321"
+      PUBLIC_AWS_ENDPOINT: "http://emule-aws:4566"
+    depends_on:
+      - emule-aws
+    networks:
+      - emule
+
+networks:
+  emule:
+    driver: bridge
+
+volumes:
+  emule_aws_data:
