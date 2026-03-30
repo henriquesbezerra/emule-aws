@@ -24,13 +24,13 @@ O SQLite da API persiste no volume `emule_aws_data` (`/data/emule-aws.db` no con
 
 ### Imagens do Docker Hub (sem clonar o repo)
 
-Na raiz do repositório existe [`docker-compose.hub.yml`](../../docker-compose.hub.yml) (ou copie só esse ficheiro para outro computador). Um comando:
+Na raiz do repositório existe [`docker-compose.hub.yml`](../../docker-compose.hub.yml) (ou copie só esse ficheiro para outro computador). As imagens apontam para `henriquesbezerra/emule-aws` e `henriquesbezerra/emule-aws-web`. Um comando:
 
 ```bash
-DOCKERHUB_USER=seu_namespace docker compose -f docker-compose.hub.yml up -d
+docker compose -f docker-compose.hub.yml up -d
 ```
 
-`seu_namespace` é o utilizador ou organização do Hub onde estão `emule-aws` e `emule-aws-web`.
+Tag opcional: `EMULE_AWS_TAG=latest` (padrão) ou `sha-<curto>`, etc.
 
 ## Apenas a API (imagem única)
 

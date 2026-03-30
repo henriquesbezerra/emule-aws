@@ -60,13 +60,13 @@ O compose define `PUBLIC_AWS_ENDPOINT=http://emule-aws:4566` no serviço web par
 
 Detalhes: [`backend/docs/container-run.md`](backend/docs/container-run.md).
 
-**Só com imagens do Docker Hub (outro PC, um comando):** copie [`docker-compose.hub.yml`](docker-compose.hub.yml) e execute:
+**Só com imagens do Docker Hub (outro PC, um comando):** copie [`docker-compose.hub.yml`](docker-compose.hub.yml) (já referencia `henriquesbezerra/emule-aws` e `henriquesbezerra/emule-aws-web`) e execute:
 
 ```bash
-DOCKERHUB_USER=seu_usuario docker compose -f docker-compose.hub.yml up -d
+docker compose -f docker-compose.hub.yml up -d
 ```
 
-Substitua `seu_usuario` pelo mesmo namespace do Hub onde você publicou `emule-aws` e `emule-aws-web`. API: `http://localhost:4566`, painel: `http://localhost:4321`.
+Tag opcional: `EMULE_AWS_TAG=sha-abc1234 docker compose -f docker-compose.hub.yml up -d`. API: `http://localhost:4566`, painel: `http://localhost:4321`.
 
 ### Imagem do frontend (SSR)
 

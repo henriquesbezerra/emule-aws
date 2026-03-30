@@ -1,12 +1,13 @@
-# Imagens publicadas no Docker Hub (sem build local).
-# Uso (um comando):
-#   DOCKERHUB_USER=seu_usuario docker compose -f docker-compose.hub.yml up -d
+# Imagens publicadas no Docker Hub (henriquesbezerra), sem build local.
+# Uso:
+#   docker compose -f docker-compose.hub.yml up -d
 #
-# Ou exporte uma vez: export DOCKERHUB_USER=seu_usuario
+# Outra tag (ex.: sha-abc1234):
+#   EMULE_AWS_TAG=sha-abc1234 docker compose -f docker-compose.hub.yml up -d
 
 services:
   emule-aws:
-    image: ${DOCKERHUB_USER:?Defina DOCKERHUB_USER (usuario ou org no Docker Hub)}/emule-aws:latest
+    image: henriquesbezerra/emule-aws:${EMULE_AWS_TAG:-latest}
     pull_policy: always
     ports:
       - "4566:4566"
@@ -24,7 +25,7 @@ services:
       - emule
 
   emule-aws-web:
-    image: ${DOCKERHUB_USER}/emule-aws-web:latest
+    image: henriquesbezerra/emule-aws-web:${EMULE_AWS_TAG:-latest}
     pull_policy: always
     ports:
       - "4321:4321"
